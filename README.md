@@ -2,6 +2,8 @@
 
 Ein schneller, aufgeräumter Datei-Explorer für Windows – entstanden aus dem Wunsch heraus, ein Werkzeug zu haben, das sich modern anfühlt, direkt reagiert und nicht bei jedem Kopiervorgang oder jeder Suche ins Stocken gerät.
 
+![Projekt-Screenshot](screenshot.png)
+
 Das Besondere an diesem Projekt: **Ein gemeinsames React-Frontend**, das sich wahlweise mit einem **super-kompakten Rust/Tauri-Backend (~7 MB)** oder dem **klassischen Electron-Backend** bauen lässt.
 
 ---
