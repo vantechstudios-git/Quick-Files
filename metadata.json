@@ -1,0 +1,6 @@
+{
+  "name": "Quick Files",
+  "description": "Schneller, aufgeräumter Desktop- & Web-File-Explorer im Windows-11- und Discord-Shell-Design mit anpassbarem Farb-Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

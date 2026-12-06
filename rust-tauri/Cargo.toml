@@ -1,0 +1,33 @@
+[package]
+name = "quick-files-tauri"
+version = "1.0.0"
+description = "Quick Files – Lightweight Rust/Tauri Desktop Edition"
+authors = ["Quick Files"]
+edition = "2021"
+
+[lib]
+name = "quick_files_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util", "sync", "time", "process", "rt-multi-thread"] }
+walkdir = "2"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+dirs = "5"
+sysinfo = "0.32"
+base64 = "0.22"
+chrono = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico"] }
+rfd = "0.15"
+
+[profile.release]
+panic = "abort"
+lto = "thin"
+opt-level = "s"
+strip = true

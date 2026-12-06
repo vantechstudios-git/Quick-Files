@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --qf-font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --qf-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --qf-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --qf-accent-start: #9333ea;
+    --qf-accent-end: #18181b;
+    --qf-accent-angle: 135deg;
+    --qf-accent-primary: #9333ea;
+    --qf-accent-ring: rgba(147, 51, 234, 0.38);
+    --qf-accent-soft: rgba(147, 51, 234, 0.14);
+    --qf-accent-gradient: linear-gradient(var(--qf-accent-angle), var(--qf-accent-start), var(--qf-accent-end));
+
+    /* Light Mode Neutral Surfaces */
+    --qf-bg-shell: #eceef2;
+    --qf-bg-titlebar: #e4e7ec;
+    --qf-bg-sidebar: #e9ecf1;
+    --qf-bg-toolbar: #f3f4f7;
+    --qf-bg-canvas: #f8f9fb;
+    --qf-bg-elevated: #ffffff;
+    --qf-bg-hover: rgba(15, 23, 42, 0.055);
+    --qf-bg-active: rgba(15, 23, 42, 0.09);
+    --qf-border: rgba(15, 23, 42, 0.09);
+    --qf-border-strong: rgba(15, 23, 42, 0.15);
+    --qf-shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --qf-shadow-popover: 0 18px 42px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+    --qf-text-primary: #14161a;
+    --qf-text-secondary: #4a505c;
+    --qf-text-muted: #727987;
+
+    --qf-radius-window: 10px;
+    --qf-radius-panel: 8px;
+    --qf-radius-control: 7px;
+    --qf-ui-scale: 13px;
+  }
+
+  .dark {
+    /* Windows 11 Neutral Dark Gray Base */
+    --qf-bg-shell: #17171a;
+    --qf-bg-titlebar: #1a1a1e;
+    --qf-bg-sidebar: #1c1c20;
+    --qf-bg-toolbar: #222227;
+    --qf-bg-canvas: #19191c;
+    --qf-bg-elevated: #26262b;
+    --qf-bg-hover: rgba(255, 255, 255, 0.06);
+    --qf-bg-active: rgba(255, 255, 255, 0.11);
+    --qf-border: rgba(255, 255, 255, 0.08);
+    --qf-border-strong: rgba(255, 255, 255, 0.14);
+    --qf-shadow-surface: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --qf-shadow-popover: 0 22px 52px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    --qf-text-primary: #f2f3f5;
+    --qf-text-secondary: #b8bcc4;
+    --qf-text-muted: #848994;
+  }
+
+  /* Translucent Glass Panels when Background Gradient & Blur is enabled */
+  .dark[data-bg-blur="true"] {
+    --qf-bg-shell: #0e0e12;
+    --qf-bg-titlebar: rgba(24, 24, 30, 0.56);
+    --qf-bg-sidebar: rgba(27, 27, 34, 0.52);
+    --qf-bg-toolbar: rgba(34, 34, 42, 0.48);
+    --qf-bg-canvas: rgba(19, 19, 25, 0.40);
+    --qf-bg-elevated: rgba(34, 34, 42, 0.78);
+    --qf-bg-hover: rgba(255, 255, 255, 0.075);
+    --qf-bg-active: rgba(255, 255, 255, 0.12);
+  }
+
+  html:not(.dark)[data-bg-blur="true"] {
+    --qf-bg-shell: #dfe3ec;
+    --qf-bg-titlebar: rgba(232, 236, 244, 0.56);
+    --qf-bg-sidebar: rgba(238, 241, 248, 0.52);
+    --qf-bg-toolbar: rgba(246, 248, 252, 0.48);
+    --qf-bg-canvas: rgba(252, 253, 255, 0.44);
+    --qf-bg-elevated: rgba(255, 255, 255, 0.82);
+  }
+
+  /* Mode 4: Keine Farben - borderless graduated grayscale with soft shadows */
+  [data-color-mode="none"] {
+    --qf-border: transparent !important;
+    --qf-border-strong: transparent !important;
+    --qf-accent-soft: var(--qf-bg-active) !important;
+    --qf-accent-ring: rgba(128, 128, 128, 0.35) !important;
+  }
+
+  .dark[data-color-mode="none"] {
+    --qf-bg-shell: #141416;
+    --qf-bg-titlebar: #1a1a1d;
+    --qf-bg-sidebar: #1d1d21;
+    --qf-bg-toolbar: #232327;
+    --qf-bg-canvas: #171719;
+    --qf-bg-elevated: #28282d;
+    --qf-shadow-surface: 0 2px 10px rgba(0, 0, 0, 0.34);
+    --qf-shadow-popover: 0 20px 48px rgba(0, 0, 0, 0.68);
+  }
+
+  html:not(.dark)[data-color-mode="none"] {
+    --qf-bg-shell: #e4e6ea;
+    --qf-bg-titlebar: #eceef1;
+    --qf-bg-sidebar: #e9ebef;
+    --qf-bg-toolbar: #f2f4f7;
+    --qf-bg-canvas: #f8f9fb;
+    --qf-bg-elevated: #ffffff;
+    --qf-shadow-surface: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --qf-shadow-popover: 0 18px 40px rgba(15, 23, 42, 0.14);
+  }
+
+  /* Window Skins */
+  [data-skin="macos"] {
+    --qf-radius-window: 14px;
+    --qf-radius-panel: 12px;
+    --qf-radius-control: 9px;
+  }
+
+  [data-skin="linux"] {
+    --qf-radius-window: 12px;
+    --qf-radius-panel: 8px;
+    --qf-radius-control: 6px;
+  }
+
+  [data-font-size="small"] {
+    --qf-ui-scale: 12px;
+  }
+  [data-font-size="normal"] {
+    --qf-ui-scale: 13px;
+  }
+  [data-font-size="large"] {
+    --qf-ui-scale: 14.5px;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--qf-font-sans);
+    font-size: var(--qf-ui-scale);
+    color: var(--qf-text-primary);
+    background: var(--qf-bg-shell);
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--qf-font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--qf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Electron Frameless Drag Regions */
+.app-drag-region {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Crisp thin scrollbars */
+.qf-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.qf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.qf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 138, 0.25);
+  border-radius: 999px;
+}
+
+.qf-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 138, 0.45);
+}
+
+/* Lightweight glass surface for ambient blur mode on chrome panels only (avoids full-viewport GPU blur passes) */
+[data-bg-blur="true"] header,
+[data-bg-blur="true"] .qf-glass-panel,
+[data-bg-blur="true"] aside,
+[data-bg-blur="true"] footer {
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+[data-bg-blur="true"][data-skin="macos"] header,
+[data-bg-blur="true"][data-skin="macos"] .qf-glass-panel,
+[data-bg-blur="true"][data-skin="macos"] aside,
+[data-bg-blur="true"][data-skin="macos"] footer {
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
